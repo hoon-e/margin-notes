@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[##_page_title_##]</title>
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="[##_rss_url_##]">
+  <script>
+    try {
+      const theme = localStorage.getItem('margin-notes.theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem('margin-notes.type') === 'large') document.documentElement.dataset.type = 'large';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./images/reader.js"></script>
+</head>
+<body id="[##_body_id_##]">
+<s_t3>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="masthead">
+    <div class="topline">
+      <a class="brand" href="[##_blog_link_##]"><span>[##_title_##]</span></a>
+      <nav class="nav" aria-label="블로그 메뉴">
+        <a href="/category">글 목록</a><a href="[##_taglog_link_##]">태그</a>
+        <details class="categories disclosure" name="blog-menu">
+          <summary>카테고리 <span class="chevron"></span></summary>
+          <div class="popover">[##_category_list_##]</div>
+        </details>
+        <a href="#explore">둘러보기</a>
+      </nav>
+      <div class="tools">
+        <details class="search disclosure" name="blog-menu" hidden>
+          <summary class="icon-btn" aria-label="글 검색" title="글 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></summary>
+          <div class="popover">
+            <form role="search" action="/search" method="get" data-path-search>
+              <label for="query">블로그 글 검색</label>
+              <input type="search" id="query" name="q" placeholder="검색어 입력" aria-label="검색어" required>
+              <button type="submit">검색</button>
+            </form>
+          </div>
+        </details>
+        <button class="icon-btn theme-toggle" type="button" aria-label="화면 테마 전환" title="화면 테마 전환" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14A8.6 8.6 0 0 1 10 3.5a8.8 8.8 0 1 0 10.3 10.5Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <template id="code-tools">
+    <div class="code-frame wrap-code">
+      <div class="code-bar" data-nosnippet>
+        <span></span>
+        <button type="button" aria-pressed="true">줄바꿈</button>
+        <button type="button" aria-live="polite">코드 복사</button>
+      </div>
+    </div>
+  </template>
+  <div class="home-columns">
+    <s_if_var_home-ad-client><s_if_var_home-ad-slot>
+      <aside class="home-ad" aria-label="광고" data-nosnippet hidden>
+        <ins data-ad-client="[##_var_home-ad-client_##]" data-ad-slot="[##_var_home-ad-slot_##]"></ins>
+      </aside>
+    </s_if_var_home-ad-slot></s_if_var_home-ad-client>
+  <div class="frame site-layout">
+  <main id="main">
+    <s_list>
+      <section class="archive">
+        <header class="list-head"><h1>[##_list_conform_##]</h1><span>[##_list_count_##]편</span></header>
+        [##_revenue_list_upper_##]
+        <s_list_rep>
+          <a class="row" href="[##_list_rep_link_##]">
+            <div><small>[##_list_rep_category_##] <time>[##_list_rep_regdate_##]</time></small><h2>[##_list_rep_title_text_##]</h2><p>[##_list_rep_summary_##]</p></div>
+            <s_list_rep_thumbnail><img width="130" height="92" loading="lazy" decoding="async" alt="" src="[##_list_rep_thumbnail_##]"></s_list_rep_thumbnail>
+          </a>
+        </s_list_rep>
+        <s_list_empty><p class="empty">표시할 글이 없습니다. <a href="/category">전체 글 보기</a></p></s_list_empty>
+        [##_revenue_list_lower_##]
+      </section>
+    </s_list>
+
+    <s_article_rep>
+      <s_permalink_article_rep>
+        <article class="reading">
+          <header class="story-head">
+            <nav class="crumbs" aria-label="글 위치" itemscope itemtype="https://schema.org/BreadcrumbList">
+              <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/category"><span itemprop="name">글 목록</span></a><meta itemprop="position" content="1"></span>
+              <span aria-hidden="true">/</span>
+              <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="[##_article_rep_category_link_##]"><span itemprop="name">[##_article_rep_category_##]</span></a><meta itemprop="position" content="2"></span>
+            </nav>
+            <h1>[##_article_rep_title_##]</h1>
+            <div class="byline">
+              <time datetime="[##_article_rep_date_year_##]-[##_article_rep_date_month_##]-[##_article_rep_date_day_##]">[##_article_rep_simple_date_##]</time>
+              <b>[##_article_rep_author_##]</b><span class="read-time" hidden></span>
+            </div>
+          </header>
+          <aside class="rail" aria-label="읽기 도구">
+            <div class="rail-inner" data-nosnippet>
+              <s_if_var_show-toc><details class="toc" hidden open>
+                <summary><span class="list-icon" aria-hidden="true"></span> 이 글의 목차 <span class="chevron"></span></summary>
+                <nav aria-label="이 글의 목차"></nav>
+              </details></s_if_var_show-toc>
+              <div class="reader-controls" hidden>
+                <span>글자 크기</span><div class="type-switch" role="group" aria-label="본문 글자 크기">
+                  <button type="button" data-size="normal" aria-label="기본 글자" aria-pressed="true">가</button>
+                  <button type="button" data-size="large" aria-label="큰 글자" aria-pressed="false">가</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <div class="story-body">
+            <div class="prose">[##_article_rep_desc_##]</div>
+            <s_tag_label><div class="tag-links">[##_tag_label_rep_##]</div></s_tag_label>
+            <nav class="neighbors" aria-label="앞뒤 글">
+              <s_article_prev><a href="[##_article_prev_link_##]"><small>이전 글</small><span>[##_article_prev_title_##]</span></a></s_article_prev>
+              <s_article_next><a href="[##_article_next_link_##]"><small>다음 글</small><span>[##_article_next_title_##]</span></a></s_article_next>
+            </nav>
+            <s_rp>[##_comment_group_##]</s_rp>
+          </div>
+        </article>
+      </s_permalink_article_rep>
+    </s_article_rep>
+    <s_notice_rep>
+      <s_index_article_rep><a class="row" href="[##_notice_rep_link_##]"><div><small>공지 <time>[##_notice_rep_simple_date_##]</time></small><h2>[##_notice_rep_title_##]</h2></div></a></s_index_article_rep>
+      <s_permalink_article_rep><article class="single"><span class="kicker">공지</span><h1>[##_notice_rep_title_##]</h1><div class="prose">[##_notice_rep_desc_##]</div></article></s_permalink_article_rep>
+    </s_notice_rep>
+    <s_page_rep><article class="single"><h1>[##_article_rep_title_##]</h1><div class="prose">[##_article_rep_desc_##]</div></article></s_page_rep>
+    <s_article_protected>
+      <s_permalink_article_rep>
+        <article class="single"><span class="kicker">보호글</span><h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2>
+          <div class="unlock">
+            <label for="[##_article_password_##]">글 비밀번호</label>
+            <input id="[##_article_password_##]" name="[##_article_password_##]" type="password" required
+                   onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); this.nextElementSibling.click(); }">
+            <button type="button" onclick="if (this.previousElementSibling.reportValidity()) { [##_article_dissolve_##] }">열기</button>
+          </div>
+        </article>
+      </s_permalink_article_rep>
+    </s_article_protected>
+    <s_tag><section class="single"><h1>태그</h1><div class="tag-cloud"><s_tag_rep><a href="[##_tag_link_##]"># [##_tag_name_##]</a></s_tag_rep></div></section></s_tag>
+    <s_guest><section class="single"><h1>방명록</h1>[##_guestbook_group_##]</section></s_guest>
+    <s_paging><nav class="paging" aria-label="페이지 이동"><a [##_prev_page_##] class="[##_no_more_prev_##]">이전</a><s_paging_rep><a [##_paging_rep_link_##]>[##_paging_rep_link_num_##]</a></s_paging_rep><a [##_next_page_##] class="[##_no_more_next_##]">다음</a></nav></s_paging>
+  </main>
+  <aside id="explore" class="explore" aria-label="블로그 둘러보기" tabindex="-1">
+    <s_sidebar>
+      <s_sidebar_element>
+        <!-- 카테고리 -->
+        <section class="browse-group" data-nosnippet><h2>카테고리</h2>
+          <nav class="browse-categories" aria-label="카테고리 목록">[##_category_list_##]</nav>
+        </section>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 최신글 -->
+        <section class="browse-group" data-nosnippet><h2>최신글</h2>
+          <ul class="browse-list"><s_rctps_rep>
+            <li><a href="[##_rctps_rep_link_##]"><span>[##_rctps_rep_title_##]</span><small>[##_rctps_rep_simple_date_##]</small></a></li>
+          </s_rctps_rep></ul>
+          <p class="browse-empty">아직 발행된 글이 없습니다.</p>
+        </section>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 최신 댓글 -->
+        <section class="browse-group" data-nosnippet><h2>최신 댓글</h2>
+          <ul class="browse-list"><s_rctrp_rep>
+            <li><a href="[##_rctrp_rep_link_##]"><span>[##_rctrp_rep_desc_##]</span><small>[##_rctrp_rep_name_##]</small></a></li>
+          </s_rctrp_rep></ul>
+          <p class="browse-empty">아직 표시할 댓글이 없습니다.</p>
+        </section>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 인기글 -->
+        <section class="browse-group" data-nosnippet><h2>인기글</h2>
+          <ol class="browse-list ranked"><s_rctps_popular_rep>
+            <li><a href="[##_rctps_rep_link_##]">[##_rctps_rep_title_##]</a></li>
+          </s_rctps_popular_rep></ol>
+          <p class="browse-empty">아직 집계된 인기글이 없습니다.</p>
+        </section>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 방문자 수 -->
+        <section class="browse-group" data-nosnippet><h2 id="visitor-count">방문자 수</h2>
+          <dl class="visitor-counts">
+            <dt>오늘</dt><dd>[##_count_today_##]</dd>
+            <dt>어제</dt><dd>[##_count_yesterday_##]</dd>
+            <dt>누적</dt><dd>[##_count_total_##]</dd>
+          </dl>
+        </section>
+      </s_sidebar_element>
+    </s_sidebar>
+  </aside>
+  </div>
+  </div>
+  <footer class="footer"><a href="[##_guestbook_link_##]">방명록</a><a href="[##_rss_url_##]">RSS</a><a href="#main">맨 위로</a></footer>
+</s_t3>
+</body>
+</html>

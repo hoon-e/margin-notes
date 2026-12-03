@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+  <information>
+    <name>여백 노트 · Margin Notes</name>
+    <version>1.7.2</version>
+    <description>남색 양장 노트와 주홍 책갈피에서 따온 읽기 스킨. 고딕 본문, 자동 목차, 라이트·다크 모드를 지원합니다.</description>
+  </information>
+  <author><name>Margin Notes</name></author>
+  <default>
+    <contentWidth>832</contentWidth>
+    <entriesOnPage>8</entriesOnPage>
+    <entriesOnList>8</entriesOnList>
+    <showListOnHome>2</showListOnHome>
+    <showListOnCategory>2</showListOnCategory>
+    <showListLock>1</showListLock>
+    <recentEntries>5</recentEntries>
+    <recentComments>3</recentComments>
+    <lengthOfRecentEntry>60</lengthOfRecentEntry>
+    <lengthOfRecentComment>54</lengthOfRecentComment>
+    <itemsOnGuestbook>10</itemsOnGuestbook>
+    <expandComment>1</expandComment>
+    <tagsInCloud>40</tagsInCloud>
+    <tree><labelLength>40</labelLength><showValue>1</showValue></tree>
+  </default>
+  <variables>
+    <variablegroup name="홈 왼쪽 광고">
+      <variable>
+        <name>home-ad-client</name><label>게시자 ID (ca-pub-로 시작)</label><type>STRING</type><default></default>
+      </variable>
+      <variable>
+        <name>home-ad-slot</name><label>디스플레이 광고 슬롯 번호</label><type>STRING</type><default></default>
+      </variable>
+    </variablegroup>
+    <variablegroup name="본문">
+      <variable>
+        <name>show-toc</name><label>자동 목차</label><type>BOOL</type><default>true</default>
+      </variable>
+    </variablegroup>
+  </variables>
+</skin>
